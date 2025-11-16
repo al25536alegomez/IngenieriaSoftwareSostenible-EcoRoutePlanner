@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoRoute Planner</title>
+    
+    <style>
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6; 
+            padding: 20px; 
+            max-width: 600px; 
+            margin: auto; 
+            background-color: #f7f7f7;
+        }
+        main {
+            background-color: #ffffff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        h1, h2, h3 { color: #333; }
+        form { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 12px; 
+        }
+        
+        /* Etiqueta semántica y accesible */
+        label { 
+            font-weight: bold; 
+            color: #555;
+        }
+        
+        input { 
+            padding: 10px; 
+            border: 1px solid #ccc; 
+            border-radius: 5px; 
+            font-size: 16px;
+        }
+        
+        /* Botón con alto contraste */
+        button { 
+            background-color: #006400; /* Verde oscuro */
+            color: white; 
+            padding: 12px; 
+            border: none; 
+            cursor: pointer; 
+            font-size: 16px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #005000;
+        }
+        
+        #resultados { margin-top: 25px; }
+        
+        .ruta-eco { 
+            border: 2px solid #006400; 
+            padding: 15px; 
+            border-radius: 5px;
+            background-color: #f0fff0;
+        }
+        .ruta-rapida { 
+            border: 1px solid #ddd; 
+            padding: 15px; 
+            margin-top: 15px; 
+            border-radius: 5px;
+            background-color: #fafafa;
+        }
+        .ahorro {
+            color: #006400;
+            font-weight: bold;
+            font-size: 1.2em;
+            text-align: center;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>EcoRoute Planner</h1>
+    </header>
+    
+    <main>
+        <form id="rutaForm">
+            <label for="origen">Origen:</label>
+            <input type="text" id="origen" name="origen" value="A" aria-label="Punto de origen (ejemplo: A)">
+            
+            <label for="destino">Destino:</label>
+            <input type="text" id="destino" name="destino" value="E" aria-label="Punto de destino (ejemplo: E)">
+            
+            <button type="submit">Calcular Ruta Sostenible</button>
+        </form>
+        
+        <section id="resultados" aria-live="polite"></section>
+    </main>
+    
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+# Responsabilidad Social en EcoRoute Planner
+
+EcoRoute Planner incorpora la responsabilidad social y la ética en su núcleo:
+
+1.  **Diseño Inclusivo y Accesibilidad (WCAG):**
+    * **HTML Semántico:** La estructura (`<main>`, `<label>`, `<header>`) permite la navegación con lectores de pantalla.
+    * **Alto Contraste:** El diseño de la interfaz (`style` en `index.html`) utiliza colores de alto contraste (verde oscuro sobre blanco) para legibilidad.
+    * **Atributos ARIA:** Se utilizan etiquetas `aria-label` en los campos de formulario para proveer contexto a tecnologías de asistencia.
+    * **Navegación por Teclado:** La aplicación es totalmente funcional usando solo el teclado (Tab, Enter).
+
+2.  **Transparencia y Ética:**
+    * **Transparencia de Datos:** La aplicación es transparente sobre cómo calcula el impacto. Muestra las emisiones de CO2 de ambas rutas (Eco y Rápida), educando al usuario.
+    * **Privacidad (Simulado):** El backend no almacena las consultas de ruta del usuario, respetando su privacidad de geolocalización. El cálculo se realiza y la respuesta se envía sin persistencia de datos personales.
+
+3.  **Responsabilidad Ambiental (Impacto Positivo):**
+    * El propósito fundamental de la aplicación es generar un impacto social positivo, alentando activamente a los usuarios a tomar decisiones de transporte que reduzcan la huella de carbono general de la comunidad.

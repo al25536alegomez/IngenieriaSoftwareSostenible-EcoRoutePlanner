@@ -1,0 +1,15 @@
+# Prácticas de Mantenimiento Sostenible
+
+Para asegurar que EcoRoute Planner se mantenga eficiente y de bajo impacto a lo largo de su ciclo de vida, se implementaron las siguientes estrategias de mantenimiento sostenible:
+
+1.  **Optimización Continua del Código:**
+    * **Algoritmos Eficientes:** El uso del algoritmo A* garantiza una complejidad de búsqueda óptima. Cualquier futura modificación del algoritmo de enrutamiento debe ser evaluada en términos de eficiencia computacional (Big O).
+
+2.  **Gestión Eficiente de Recursos:**
+    * **Arquitectura Ligera:** El uso de Flask sin dependencias pesadas permite el despliegue en plataformas Serverless (FaaS). Esto implementa el principio de "escalado a cero", asegurando que no se consume energía si la aplicación no está en uso.
+    * **Manejo de Dependencias:** El archivo `requirements.txt` mantiene el control de las bibliotecas, evitando la "inflación de software" (software bloat).
+
+3.  **Automatización (Green CI/CD):**
+    * Se ha implementado un flujo de trabajo de GitHub Actions (`.github/workflows/green_ci.yml`).
+    * Este CI/CD incluye una **prueba de regresión de rendimiento**. El *job* mide el tiempo que tarda en ejecutarse el script de prueba de carga (`test_impacto.py`).
+    * Si una nueva confirmación de código (commit) introduce una ineficiencia que ralentiza el cálculo por encima de un umbral (ej. 5 segundos), la compilación falla. Esto obliga al desarrollador a optimizar el código antes de integrarlo.

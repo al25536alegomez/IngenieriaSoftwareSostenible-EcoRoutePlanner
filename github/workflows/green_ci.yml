@@ -1,0 +1,46 @@
+# Nombre de nuestra automatización (puedes poner el que quieras)
+name: Green CI - Pruebas de Eficiencia
+
+# Cuándo debe ejecutarse
+on:
+  push:
+    branches: [ main ]  # Se ejecuta cuando subes código a la rama 'main'
+  pull_request:
+    branches: [ main ]  # Se ejecuta si alguien propone un cambio a 'main'
+
+jobs:
+  build:
+    # La máquina virtual que usará GitHub (Ubuntu es rápida y eficiente)
+    runs-on: ubuntu-latest
+
+    steps:
+    # 1. Clona tu repositorio en la máquina virtual
+    - name: Bajar el código (Checkout)
+      uses: actions/checkout@v3
+
+    # 2. Configura Python
+    - name: Configurar Python 3.9
+      uses: actions/setup-python@v4
+      with:
+        python-version: 3.9
+
+    # 3. Instala las dependencias
+    - name: Instalar Dependencias
+      run: |
+        python -m pip install --upgrade pip
+        if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+        
+    # 4. PASO CLAVE: Ejecuta la prueba de mantenimiento sostenible
+    - name: Ejecutar Prueba de Rendimiento (Green Check)
+      run: |
+        echo "Iniciando prueba de rendimiento sostenible..."
+        cd src/backend
+        
+        # Esta es la "Puerta Verde":
+        # Si 'test_impacto.py' tarda MÁS de 5 segundos, el comando 'timeout'
+        # lo detendrá y la prueba fallará, protegiendo el proyecto
+        # de código ineficiente (que consume más energía).
+        
+        timeout 5s python3 test_impacto.py || (echo "ERROR: La prueba superó los 5 segundos. El código es ineficiente." && exit 1)
+        
+        echo "Prueba de rendimiento superada. El código sigue siendo eficiente."

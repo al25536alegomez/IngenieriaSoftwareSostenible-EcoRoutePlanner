@@ -1,0 +1,26 @@
+# Evaluación del Impacto Ambiental (LCA)
+
+## 1. Metodología
+
+Se realizó un Análisis del Ciclo de Vida (LCA) enfocado en la fase de "Uso" del software, utilizando la herramienta **CodeCarbon** para medir el consumo energético y las emisiones de CO2eq durante la ejecución de la lógica principal de la aplicación.
+
+## 2. Herramientas
+* **CodeCarbon**: Para el seguimiento de emisiones.
+* **Python (Flask, NetworkX)**: Lenguaje y bibliotecas seleccionadas por su eficiencia y bajo consumo de memoria.
+
+## 3. Resultados del Análisis (Basado en 1000 ejecuciones)
+
+**[INSERTE AQUÍ LOS DATOS DE SU ARCHIVO `emissions.csv`]**
+
+**Ejemplo de Resultados (Debe reemplazar esto):**
+* **Prueba:** 1000 cálculos de ruta (A->E, B->E, A->D)
+* **Duración Total:** 2.45 segundos
+* **Energía Consumida:** 0.000015 kWh
+* **Emisiones de CO2eq:** 0.0000068 kg
+* **Ubicación (PUE):** Centro de datos de EE. UU. (Factor de emisión de 0.43 kg/kWh)
+
+## 4. Conclusión (Huella de Carbono)
+
+La huella de carbono por transacción (cálculo de ruta) es de **$6.8 \times 10^{-9}\ kg\ CO_2eq$**.
+
+El diseño del algoritmo A* (eficiente) y la elección de un stack ligero (Python/Flask) demuestran una minimización exitosa del impacto ambiental en la fase de uso.

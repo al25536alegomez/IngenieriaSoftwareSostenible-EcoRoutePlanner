@@ -1,0 +1,26 @@
+# Manual de Usuario: EcoRoute Planner
+
+## 1. Instalación
+
+1.  Clone el repositorio: `git clone ...`
+2.  Navegue al directorio: `cd IngenieriaSoftwareSostenible-EcoRoutePlanner`
+3.  Cree y active un entorno virtual: 
+    `python -m venv venv`
+    `source venv/bin/activate`
+4.  Instale las dependencias: `pip install -r requirements.txt`
+
+## 2. Ejecución
+
+1.  Inicie el servidor backend (API):
+    `cd src/backend`
+    `flask run`
+2.  Abra el frontend:
+    Navegue a `src/frontend/` y abra el archivo `index.html` en su navegador web.
+
+## 3. Uso de la Aplicación
+
+1.  El backend debe estar ejecutándose (Paso 2.1).
+2.  Abra `index.html` en su navegador.
+3.  Ingrese un nodo de Origen (ej: "A") y Destino (ej: "E") basado en el mapa de prueba.
+4.  Haga clic en "Calcular Ruta Sostenible".
+5.  Los resultados mostrarán la ruta recomendada (Eco) y la compararán con una ruta rápida (Coche), destacando el ahorro de CO2.
